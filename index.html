@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PEAK Login & Hiking Gear Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      background: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(6px);
+      z-index: -1;
+    }
+    header {
+      padding: 20px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      animation: slideDown 0.8s ease forwards;
+      user-select: none;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: #ffe600;
+      text-shadow: 0 0 8px #ffe600aa;
+      cursor: pointer;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem;
+      position: relative;
+      cursor: pointer;
+      transition: color 0.3s ease;
+      user-select: none;
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      background: #ffe600;
+      bottom: -5px;
+      left: 0;
+      transition: width 0.25s ease-in-out;
+      border-radius: 2px;
+    }
+    nav a:hover,
+    nav a:focus {
+      color: #ffe600;
+    }
+    nav a:hover::after,
+    nav a:focus::after {
+      width: 100%;
+    }
+    #searchToggle, #logoutBtn {
+      background: none;
+      border: 1px solid #ffe600;
+      color: #ffe600;
+      padding: 5px 10px;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease, color 0.3s ease;
+      user-select: none;
+    }
+    #searchToggle:hover, #logoutBtn:hover {
+      background: #ffe600;
+      color: #000;
+    }
+    #searchContainer {
+      position: relative;
+      margin-left: 20px;
+      display: none;
+    }
+    #searchInput {
+      padding: 8px 12px;
+      border-radius: 14px;
+      border: none;
+      width: 200px;
+      font-size: 1rem;
+      outline: none;
+      color: #000;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 60px 30px 40px;
+      gap: 60px;
+      animation: fadeIn 1s ease forwards;
+      flex-wrap: wrap;
+      min-height: 60vh;
+      overflow-y: auto;
+      user-select: none;
+    }
+
+    .login-form {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(30px);
+      border-radius: 24px;
+      padding: 50px 40px;
+      width: 420px;
+      box-shadow: 0 25px 40px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: slideLeft 0.9s ease forwards;
+    }
+    .login-form h1 {
+      font-size: 3.4rem;
+      margin-bottom: 25px;
+      color: #fff;
+      letter-spacing: 3px;
+      font-weight: 700;
+      user-select: none;
+    }
+    .login-form input {
+      width: 100%;
+      padding: 16px 18px;
+      margin: 12px 0;
+      border: none;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 500;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+    .login-form input::placeholder {
+      color: #ddd;
+      font-weight: 400;
+    }
+    .login-form input:focus {
+      background: rgba(255, 255, 255, 0.3);
+      outline: none;
+      box-shadow: 0 0 8px 2px #ffe600cc;
+    }
+    .login-form button {
+      width: 100%;
+      padding: 16px 0;
+      margin-top: 30px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(90deg, #ffe600 0%, #ffc400 100%);
+      color: #000;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 25px rgba(255, 230, 0, 0.6);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .login-form button:hover {
+      transform: scale(1.07);
+      box-shadow: 0 10px 35px rgba(255, 230, 0, 0.85);
+    }
+    .error-message {
+      color: #ff4444;
+      font-weight: 600;
+      margin-top: 10px;
+      user-select: none;
+      text-align: center;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 25px;
+      max-width: 400px;
+      width: 100%;
+      animation: slideRight 0.9s ease forwards;
+    }
+    .features div {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(20px);
+      border-radius: 18px;
+      padding: 25px 20px;
+      color: #fff;
+      font-weight: 600;
+      font-size: 1.2rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      text-align: center;
+      transition: background 0.3s ease, transform 0.3s ease;
+      user-select: none;
+      cursor: default;
+    }
+    .features div:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: scale(1.05);
+      box-shadow: 0 14px 30px rgba(255, 255, 255, 0.4);
+    }
+
+    /* Business Page Styles */
+    .business-hero,
+    .home-hero,
+    .about-section {
+      flex-basis: 100%;
+      text-align: center;
+      padding: 0 20px 40px;
+      user-select: none;
+      animation: fadeIn 1s ease forwards;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .business-hero h1,
+    .home-hero h1,
+    .about-section h1 {
+      font-size: 3rem;
+      margin-bottom: 12px;
+      color: #ffe600;
+      text-shadow: 0 0 8px #ffe600cc;
+    }
+    .business-hero p,
+    .home-hero p,
+    .about-section p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto 20px;
+      color: #fff;
+      line-height: 1.5;
+    }
+    .business-hero button,
+    .home-hero button {
+      padding: 14px 30px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 20px;
+      background: linear-gradient(90deg, #ffe600 0%, #ffc400 100%);
+      color: #000;
+      cursor: pointer;
+      box-shadow: 0 6px 25px rgba(255, 230, 0, 0.6);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .business-hero button:hover,
+    .home-hero button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 35px rgba(255, 230, 0, 0.85);
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+      gap: 25px;
+      width: 100%;
+      max-width: 1200px;
+      padding: 0 20px 60px;
+      user-select: none;
+      animation: fadeIn 1s ease forwards;
+      margin: 0 auto;
+    }
+    .product-card {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(20px);
+      border-radius: 18px;
+      padding: 20px;
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: background 0.3s ease, transform 0.3s ease;
+      text-align: center;
+    }
+    .product-card:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: scale(1.05);
+      box-shadow: 0 14px 30px rgba(255, 255, 255, 0.4);
+    }
+    .product-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+      color: #ffe600;
+      text-shadow: 0 0 6px #ffe600aa;
+    }
+    .product-card p {
+      font-weight: 400;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+    .product-card .price {
+      font-size: 1.1rem;
+      margin-bottom: 15px;
+    }
+    .product-card button {
+      background: linear-gradient(90deg, #ffe600 0%, #ffc400 100%);
+      border: none;
+      border-radius: 14px;
+      padding: 10px 20px;
+      font-weight: 700;
+      color: #000;
+      cursor: pointer;
+      box-shadow: 0 5px 18px rgba(255, 230, 0, 0.5);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .product-card button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 28px rgba(255, 230, 0, 0.8);
+    }
+
+    .message-box {
+      color: #ffc107;
+      font-weight: 600;
+      font-size: 1.3rem;
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto;
+      user-select: none;
+    }
+
+    /* Cart styles */
+    .cart-container {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(30px);
+      border-radius: 24px;
+      padding: 30px;
+      width: 90%;
+      max-width: 800px;
+      margin: 0 auto;
+      box-shadow: 0 25px 40px rgba(0, 0, 0, 0.6);
+    }
+    
+    .cart-items {
+      margin-bottom: 20px;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+    
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .cart-item-info {
+      flex: 2;
+    }
+    
+    .cart-item-title {
+      font-size: 1.2rem;
+      color: #ffe600;
+      margin-bottom: 5px;
+    }
+    
+    .cart-item-price {
+      font-size: 1rem;
+    }
+    
+    .cart-item-quantity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .quantity-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: white;
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    
+    .quantity-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+    
+    .remove-item {
+      background: rgba(255, 0, 0, 0.3);
+      border: none;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    
+    .remove-item:hover {
+      background: rgba(255, 0, 0, 0.5);
+    }
+    
+    .cart-total {
+      text-align: right;
+      font-size: 1.3rem;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    
+    .cart-actions {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+    
+    .cart-btn {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .continue-shopping {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+    }
+    
+    .continue-shopping:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+    
+    .checkout-btn {
+      background: linear-gradient(90deg, #ffe600 0%, #ffc400 100%);
+      color: #000;
+      box-shadow: 0 5px 15px rgba(255, 230, 0, 0.5);
+    }
+    
+    .checkout-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 25px rgba(255, 230, 0, 0.7);
+    }
+
+    /* Category filter */
+    .category-filter {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding: 0 20px;
+    }
+    
+    .category-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .category-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+    
+    .category-btn.active {
+      background: #ffe600;
+      color: #000;
+      font-weight: 600;
+    }
+
+    footer {
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(5px);
+      text-align: center;
+      padding: 18px 30px;
+      font-size: 14px;
+      color: #ccc;
+      user-select: none;
+      letter-spacing: 0.8px;
+      margin-top: auto;
+    }
+    @media (max-width: 950px) {
+      main {
+        flex-direction: column;
+        padding: 40px 20px;
+      }
+      .login-form {
+        width: 100%;
+        max-width: 420px;
+      }
+      .products {
+        grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+      }
+      #searchInput {
+        width: 150px;
+      }
+    }
+    @media (max-width: 480px) {
+      header {
+        padding: 15px 20px;
+      }
+      nav {
+        gap: 15px;
+      }
+      nav a {
+        font-size: 0.9rem;
+      }
+      .login-form {
+        padding: 40px 30px;
+      }
+      .login-form h1 {
+        font-size: 2.6rem;
+      }
+      .error-message {
+        font-size: 0.9rem;
+      }
+      .business-hero h1,
+      .home-hero h1,
+      .about-section h1 {
+        font-size: 2.4rem;
+      }
+      .business-hero p,
+      .home-hero p,
+      .about-section p {
+        font-size: 1rem;
+      }
+      .business-hero button,
+      .home-hero button {
+        font-size: 1.1rem;
+        padding: 12px 25px;
+      }
+      #searchInput {
+        width: 120px;
+      }
+      .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .cart-item-quantity {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .cart-actions {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .cart-btn {
+        width: 100%;
+      }
+    }
+    @keyframes fadeIn {
+      0% {opacity: 0;}
+      100% {opacity: 1;}
+    }
+    @keyframes slideDown {
+      0% {transform: translateY(-50px); opacity: 0;}
+      100% {transform: translateY(0); opacity: 1;}
+    }
+    @keyframes slideLeft {
+      0% {transform: translateX(50px); opacity: 0;}
+      100% {transform: translateX(0); opacity: 1;}
+    }
+    @keyframes slideRight {
+      0% {opacity: 0; transform: translateX(40px);}
+      100% {opacity: 1; transform: translateX(0);}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo" id="logo">PEAK</div>
+    <nav>
+      <a href="#" id="navHome">Home</a>
+      <a href="#" id="navShop" style="display:none;">Shop</a>
+      <a href="#" id="navCart" style="display:none;">Cart</a>
+      <a href="#" id="navAbout">About</a>
+      <button id="searchToggle" style="display:none;">Search</button>
+      <div id="searchContainer">
+        <input type="text" id="searchInput" placeholder="Search products..." />
+      </div>
+      <button id="logoutBtn" style="display:none;">Logout</button>
+    </nav>
+  </header>
+
+  <main id="mainContent">
+    <!-- Updated Login form with features -->
+    <section class="login-form" id="loginForm" aria-label="Login form">
+      <h1>Welcome to PEAK</h1>
+      <form autocomplete="off" spellcheck="false">
+        <input type="text" id="username" placeholder="Username" required aria-label="Username" />
+        <input type="password" id="password" placeholder="Password" required aria-label="Password" />
+        <button type="submit">Get PEAK</button>
+        <div class="error-message" id="errorMsg"></div>
+      </form>
+    </section>
+
+    <section class="features" aria-label="Features list">
+      <div>Why PEAK?</div>
+      <div>Top Performance</div>
+      <div>Secure & Reliable</div>
+      <div>Affordable Pricing</div>
+      <div>Smart Updates</div>
+      <div>Trusted Globally</div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 PEAK Hiking Gear. All rights reserved.
+  </footer>
+
+  <script>
+    // DOM Elements
+    const main = document.getElementById('mainContent');
+    const navShop = document.getElementById('navShop');
+    const navHome = document.getElementById('navHome');
+    const navAbout = document.getElementById('navAbout');
+    const navCart = document.getElementById('navCart');
+    const searchToggle = document.getElementById('searchToggle');
+    const searchContainer = document.getElementById('searchContainer');
+    const searchInput = document.getElementById('searchInput');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const logo = document.getElementById('logo');
+
+    // App State
+    let loggedIn = false;
+    let cart = [];
+    let currentCategory = 'all';
+    const correctUsername = 'user';
+    const correctPassword = 'peak123';
+
+    // Check for existing login state in localStorage
+    if(localStorage.getItem('peakLoggedIn') === 'true') {
+      loggedIn = true;
+      updateNav();
+      showHome();
+    }
+
+    // Products Data - 100 items with logical categories and pricing
+    const productsData = [
+      {
+        id: 1,
+        title: 'Summit 40L Backpack',
+        desc: 'Waterproof 40L hiking backpack with adjustable straps and multiple compartments.',
+        price: 89.99,
+        category: 'backpacks',
+        keywords: 'backpack hiking waterproof 40L gear daypack'
+      },
+      {
+        id: 2,
+        title: 'Expedition 65L Pack',
+        desc: 'Large capacity backpack with internal frame and rain cover.',
+        price: 159.99,
+        category: 'backpacks',
+        keywords: 'backpack large expedition 65L multi-day'
+      },
+      {
+        id: 3,
+        title: 'Ultralight Daypack 20L',
+        desc: 'Minimalist pack for day hikes with hydration sleeve.',
+        price: 49.95,
+        category: 'backpacks',
+        keywords: 'daypack lightweight 20L hydration'
+      },
+      {
+        id: 4,
+        title: 'Mountaineering 80L Pack',
+        desc: 'Technical pack for alpine climbing with ice axe loops.',
+        price: 229.99,
+        category: 'backpacks',
+        keywords: 'mountaineering alpine climbing pack'
+      },
+      {
+        id: 5,
+        title: 'Tactical Backpack 35L',
+        desc: 'Durable pack with MOLLE webbing for gear attachment.',
+        price: 99.95,
+        category: 'backpacks',
+        keywords: 'tactical molle military backpack'
+      },
+      {
+        id: 6,
+        title: 'Women\'s Fit 45L Pack',
+        desc: 'Ergonomic design specifically for female hikers.',
+        price: 129.99,
+        category: 'backpacks',
+        keywords: 'womens backpack hiking ergonomic'
+      },
+      {
+        id: 7,
+        title: 'Hydration Pack 25L',
+        desc: 'Running/hiking pack with 2L bladder included.',
+        price: 69.95,
+        category: 'backpacks',
+        keywords: 'hydration running bladder pack'
+      },
+      {
+        id: 8,
+        title: 'Travel Backpack 45L',
+        desc: 'Convertible carry-on backpack with laptop sleeve.',
+        price: 119.99,
+        category: 'backpacks',
+        keywords: 'travel backpack carry-on laptop'
+      },
+      {
+        id: 9,
+        title: 'Kids Hiking Pack 15L',
+        desc: 'Adjustable pack for young adventurers.',
+        price: 39.95,
+        category: 'backpacks',
+        keywords: 'kids children backpack hiking'
+      },
+      {
+        id: 10,
+        title: 'Camera Backpack 30L',
+        desc: 'Padded compartment for DSLR and lenses.',
+        price: 89.99,
+        category: 'backpacks',
+        keywords: 'camera photography backpack'
+      },
+
+      // FOOTWEAR (15 items)
+      {
+        id: 11,
+        title: 'Trailblazer Hiking Boots',
+        desc: 'Durable waterproof boots with ankle support for all terrains.',
+        price: 149.99,
+        category: 'footwear',
+        keywords: 'boots hiking waterproof footwear ankle support'
+      },
+      {
+        id: 12,
+        title: 'Approach Climbing Shoes',
+        desc: 'Sticky rubber soles for technical terrain and scrambling.',
+        price: 129.95,
+        category: 'footwear',
+        keywords: 'shoes climbing approach sticky rubber'
+      },
+      {
+        id: 13,
+        title: 'Trail Running Shoes',
+        desc: 'Lightweight shoes with aggressive tread for trail running.',
+        price: 119.99,
+        category: 'footwear',
+        keywords: 'shoes trail running lightweight'
+      },
+      {
+        id: 14,
+        title: 'Hiking Sandals',
+        desc: 'Quick-dry sandals with adjustable straps for water crossings.',
+        price: 79.95,
+        category: 'footwear',
+        keywords: 'sandals hiking water shoes'
+      },
+      {
+        id: 15,
+        title: 'Winter Mountaineering Boots',
+        desc: 'Insulated boots for extreme cold and ice climbing.',
+        price: 299.99,
+        category: 'footwear',
+        keywords: 'boots winter insulated crampon-compatible'
+      },
+      {
+        id: 16,
+        title: 'Casual Hiking Shoes',
+        desc: 'Comfortable shoes for light trails and everyday wear.',
+        price: 89.95,
+        category: 'footwear',
+        keywords: 'shoes hiking casual comfortable'
+      },
+      {
+        id: 17,
+        title: 'Gore-Tex Hiking Boots',
+        desc: 'Premium waterproof boots with breathable membrane.',
+        price: 199.99,
+        category: 'footwear',
+        keywords: 'boots gore-tex waterproof premium'
+      },
+      {
+        id: 18,
+        title: 'Minimalist Trail Shoes',
+        desc: 'Zero-drop shoes for natural foot movement.',
+        price: 109.95,
+        category: 'footwear',
+        keywords: 'shoes minimalist barefoot trail'
+      },
+      {
+        id: 19,
+        title: 'Hiking Gaiters',
+        desc: 'Waterproof gaiters to keep debris out of boots.',
+        price: 39.95,
+        category: 'footwear',
+        keywords: 'gaiters waterproof hiking snow'
+      },
+      {
+        id: 20,
+        title: 'Camp Shoes',
+        desc: 'Lightweight shoes for around camp after hiking.',
+        price: 34.99,
+        category: 'footwear',
+        keywords: 'shoes camp lightweight campfire'
+      },
+      {
+        id: 21,
+        title: 'Snow Boots',
+        desc: 'Insulated boots for winter hiking and snowshoeing.',
+        price: 159.99,
+        category: 'footwear',
+        keywords: 'boots snow winter insulated'
+      },
+      {
+        id: 22,
+        title: 'Approach Shoes',
+        desc: 'Sticky rubber for technical approaches to climbs.',
+        price: 139.95,
+        category: 'footwear',
+        keywords: 'shoes approach climbing sticky'
+      },
+      {
+        id: 23,
+        title: 'Hiking Socks (3-Pack)',
+        desc: 'Merino wool blend for moisture management.',
+        price: 29.99,
+        category: 'footwear',
+        keywords: 'socks wool hiking moisture-wicking'
+      },
+      {
+        id: 24,
+        title: 'Gaiters (Winter)',
+        desc: 'Insulated gaiters for snow hiking.',
+        price: 49.95,
+        category: 'footwear',
+        keywords: 'gaiters winter snow hiking'
+      },
+      {
+        id: 25,
+        title: 'Boot Insoles',
+        desc: 'Premium orthotic insoles for comfort.',
+        price: 39.99,
+        category: 'footwear',
+        keywords: 'insoles comfort orthotic boots'
+      },
+
+      // SHELTER (12 items)
+      {
+        id: 26,
+        title: 'Alpine 2-Person Tent',
+        desc: 'Lightweight 3-season tent with rainfly and vestibule.',
+        price: 229.95,
+        category: 'shelter',
+        keywords: 'tent camping lightweight 2-person freestanding'
+      },
+      {
+        id: 27,
+        title: '4-Season Expedition Tent',
+        desc: 'Heavy-duty tent for extreme weather conditions.',
+        price: 499.99,
+        category: 'shelter',
+        keywords: 'tent 4-season expedition winter mountaineering'
+      },
+      {
+        id: 28,
+        title: 'Ultralight 1-Person Tent',
+        desc: 'Minimalist shelter weighing just 1.5 lbs.',
+        price: 299.95,
+        category: 'shelter',
+        keywords: 'tent ultralight solo backpacking'
+      },
+      {
+        id: 29,
+        title: 'Family Camping Tent',
+        desc: '6-person tent with room divider.',
+        price: 349.99,
+        category: 'shelter',
+        keywords: 'tent family camping large'
+      },
+      {
+        id: 30,
+        title: 'Backpacking Hammock',
+        desc: 'Lightweight hammock with tree straps included.',
+        price: 69.95,
+        category: 'shelter',
+        keywords: 'hammock camping relaxing eno'
+      },
+      {
+        id: 31,
+        title: 'Bivy Sack',
+        desc: 'Waterproof emergency shelter for minimalist camping.',
+        price: 149.95,
+        category: 'shelter',
+        keywords: 'bivy sack emergency shelter ultralight'
+      },
+      {
+        id: 32,
+        title: 'Tarp Shelter',
+        desc: 'Lightweight tarp with multiple pitching options.',
+        price: 89.99,
+        category: 'shelter',
+        keywords: 'tarp shelter minimalist camping'
+      },
+      {
+        id: 33,
+        title: 'Tent Footprint',
+        desc: 'Waterproof ground cloth for tents.',
+        price: 29.95,
+        category: 'shelter',
+        keywords: 'footprint tent ground cloth'
+      },
+      {
+        id: 34,
+        title: 'Tent Repair Kit',
+        desc: 'Patches and adhesive for field repairs.',
+        price: 14.99,
+        category: 'shelter',
+        keywords: 'repair tent patch kit'
+      },
+      {
+        id: 35,
+        title: 'Mosquito Net',
+        desc: 'Fine mesh netting to protect from insects.',
+        price: 19.99,
+        category: 'shelter',
+        keywords: 'mosquito net bug protection'
+      },
+      {
+        id: 36,
+        title: 'Tent Stakes',
+        desc: 'Ultralight titanium stakes for all conditions.',
+        price: 24.95,
+        category: 'shelter',
+        keywords: 'stakes tent titanium ultralight'
+      },
+      {
+        id: 37,
+        title: 'Tent Gear Loft',
+        desc: 'Overhead storage net for tent organization.',
+        price: 19.95,
+        category: 'shelter',
+        keywords: 'loft tent storage gear'
+      },
+
+      // SLEEP SYSTEMS (10 items)
+      {
+        id: 38,
+        title: 'Arctic Sleeping Bag',
+        desc: '-10°F rated mummy bag with compression sack.',
+        price: 249.99,
+        category: 'sleep',
+        keywords: 'sleeping bag cold weather mummy down'
+      },
+      {
+        id: 39,
+        title: '3-Season Synthetic Bag',
+        desc: '20°F rated synthetic insulation sleeping bag.',
+        price: 129.95,
+        category: 'sleep',
+        keywords: 'sleeping bag synthetic 3-season'
+      },
+      {
+        id: 40,
+        title: 'Ultralight Quilt',
+        desc: '30°F rated backpacking quilt (no zipper).',
+        price: 199.99,
+        category: 'sleep',
+        keywords: 'quilt sleeping ultralight backpacking'
+      },
+      {
+        id: 41,
+        title: 'Sleeping Bag Liner',
+        desc: 'Silk liner adds warmth and keeps bag clean.',
+        price: 39.95,
+        category: 'sleep',
+        keywords: 'liner sleeping bag silk'
+      },
+      {
+        id: 42,
+        title: 'Inflatable Sleeping Pad',
+        desc: '3-inch thick pad with R-value of 4.5.',
+        price: 149.99,
+        category: 'sleep',
+        keywords: 'pad sleeping inflatable r-value'
+      },
+      {
+        id: 43,
+        title: 'Foam Sleeping Pad',
+        desc: 'Lightweight closed-cell foam pad.',
+        price: 39.95,
+        category: 'sleep',
+        keywords: 'pad sleeping foam lightweight'
+      },
+      {
+        id: 44,
+        title: 'Camping Pillow',
+        desc: 'Inflatable pillow with soft microfiber cover.',
+        price: 24.95,
+        category: 'sleep',
+        keywords: 'pillow camping inflatable sleep'
+      },
+      {
+        id: 45,
+        title: 'Sleeping Bag Compression Sack',
+        desc: 'Waterproof sack to compress sleeping bag.',
+        price: 19.99,
+        category: 'sleep',
+        keywords: 'compression sack sleeping bag'
+      },
+      {
+        id: 46,
+        title: 'Double Sleeping Pad',
+        desc: 'Wide pad for two people camping together.',
+        price: 179.99,
+        category: 'sleep',
+        keywords: 'pad sleeping double couple'
+      },
+      {
+        id: 47,
+        title: 'Down Balaclava',
+        desc: 'Warm head covering for cold nights.',
+        price: 49.95,
+        category: 'sleep',
+        keywords: 'balaclava down warm sleep'
+      },
+
+      // COOKING (10 items)
+      {
+        id: 48,
+        title: 'Jetboil Camp Stove',
+        desc: 'Compact cooking system with integrated burner.',
+        price: 119.95,
+        category: 'cooking',
+        keywords: 'stove camping cookware jetboil integrated'
+      },
+      {
+        id: 49,
+        title: 'Multi-Fuel Expedition Stove',
+        desc: 'Works with white gas, kerosene, and diesel.',
+        price: 189.99,
+        category: 'cooking',
+        keywords: 'stove multi-fuel expedition winter'
+      },
+      {
+        id: 50,
+        title: 'Camping Cook Set',
+        desc: '4-piece nesting cookware set with utensils.',
+        price: 59.95,
+        category: 'cooking',
+        keywords: 'cookware camping pots pans'
+      },
+      {
+        id: 51,
+        title: 'Collapsible Camp Stove',
+        desc: 'Pocket-sized wood burning stove.',
+        price: 39.99,
+        category: 'cooking',
+        keywords: 'stove wood burning collapsible'
+      },
+      {
+        id: 52,
+        title: 'Camping Coffee Maker',
+        desc: 'Portable pour-over coffee system.',
+        price: 24.95,
+        category: 'cooking',
+        keywords: 'coffee maker camping portable'
+      },
+      {
+        id: 53,
+        title: 'Camping French Press',
+        desc: '350ml stainless steel press for coffee lovers.',
+        price: 29.95,
+        category: 'cooking',
+        keywords: 'french press coffee camping stainless'
+      },
+      {
+        id: 54,
+        title: 'Camping Spice Kit',
+        desc: '6 essential spices in compact containers.',
+        price: 14.99,
+        category: 'cooking',
+        keywords: 'spices cooking camp kitchen'
+      },
+      {
+        id: 55,
+        title: 'Camping Cutlery Set',
+        desc: 'Lightweight fork, spoon, and knife set.',
+        price: 12.95,
+        category: 'cooking',
+        keywords: 'cutlery utensils camping eating'
+      },
+      {
+        id: 56,
+        title: 'Collapsible Coffee Cup',
+        desc: 'Silicone cup that packs flat.',
+        price: 9.99,
+        category: 'cooking',
+        keywords: 'cup coffee collapsible silicone'
+      },
+      {
+        id: 57,
+        title: 'Camping Grill',
+        desc: 'Compact folding grill for campfires.',
+        price: 34.95,
+        category: 'cooking',
+        keywords: 'grill camping fire cooking'
+      },
+
+      // WATER (8 items)
+      {
+        id: 58,
+        title: 'Hydro Flask 32oz',
+        desc: 'Double-wall vacuum insulated stainless steel water bottle.',
+        price: 39.95,
+        category: 'water',
+        keywords: 'water bottle insulated stainless steel'
+      },
+      {
+        id: 59,
+        title: 'Sawyer Water Filter',
+        desc: 'Compact filter removes 99.9999% of bacteria.',
+        price: 39.99,
+        category: 'water',
+        keywords: 'water filter purification survival'
+      },
+      {
+        id: 60,
+        title: 'Hydration Bladder',
+        desc: '3L water reservoir with drinking tube.',
+        price: 34.99,
+        category: 'water',
+        keywords: 'hydration bladder water reservoir'
+      },
+      {
+        id: 61,
+        title: 'Water Purification Tablets',
+        desc: '50 tablets for emergency water treatment.',
+        price: 12.99,
+        category: 'water',
+        keywords: 'purification tablets water emergency'
+      },
+      {
+        id: 62,
+        title: 'Collapsible Water Bottle',
+        desc: '1L bottle that folds when empty.',
+        price: 14.95,
+        category: 'water',
+        keywords: 'water bottle collapsible foldable'
+      },
+      {
+        id: 63,
+        title: 'Gravity Water Filter',
+        desc: '4L gravity-fed filtration system.',
+        price: 89.99,
+        category: 'water',
+        keywords: 'filter water gravity camping'
+      },
+      {
+        id: 64,
+        title: 'Water Bottle Insulator',
+        desc: 'Neoprene sleeve to keep drinks cold.',
+        price: 9.99,
+        category: 'water',
+        keywords: 'insulator bottle neoprene cold'
+      },
+      {
+        id: 65,
+        title: 'Collapsible Water Container',
+        desc: '5-gallon container with spigot for base camps.',
+        price: 24.95,
+        category: 'water',
+        keywords: 'water container collapsible camp'
+      },
+
+      // CLOTHING (15 items)
+      {
+        id: 66,
+        title: 'Gore-Tex Rain Jacket',
+        desc: 'Breathable waterproof shell with pit zips.',
+        price: 279.99,
+        category: 'clothing',
+        keywords: 'jacket rain waterproof gore-tex shell'
+      },
+      {
+        id: 67,
+        title: 'Fleece Mid-Layer',
+        desc: '200-weight Polartec fleece for warmth.',
+        price: 79.95,
+        category: 'clothing',
+        keywords: 'fleece midlayer warm polartec'
+      },
+      {
+        id: 68,
+        title: 'Down Puffy Jacket',
+        desc: '800-fill power down jacket for cold weather.',
+        price: 199.99,
+        category: 'clothing',
+        keywords: 'jacket down puffy warm'
+      },
+      {
+        id: 69,
+        title: 'Convertible Hiking Pants',
+        desc: 'Zip-off legs convert to shorts with UPF 50+.',
+        price: 69.95,
+        category: 'clothing',
+        keywords: 'pants hiking convertible outdoor'
+      },
+      {
+        id: 70,
+        title: 'Base Layer Top',
+        desc: 'Merino wool long sleeve for moisture wicking.',
+        price: 59.95,
+        category: 'clothing',
+        keywords: 'baselayer merino wool top'
+      },
+      {
+        id: 71,
+        title: 'Hiking Shorts',
+        desc: 'Quick-dry shorts with multiple pockets.',
+        price: 49.95,
+        category: 'clothing',
+        keywords: 'shorts hiking quick-dry'
+      },
+      {
+        id: 72,
+        title: 'Sun Protection Shirt',
+        desc: 'UPF 50+ long sleeve shirt with vented back.',
+        price: 54.99,
+        category: 'clothing',
+        keywords: 'shirt sun protection upf'
+      },
+      {
+        id: 73,
+        title: 'Hiking Hat',
+        desc: 'UPF 50+ wide-brim hat with neck flap.',
+        price: 29.95,
+        category: 'clothing',
+        keywords: 'hat sun protection hiking'
+      },
+      {
+        id: 74,
+        title: 'Gloves (Touchscreen)',
+        desc: 'Lightweight gloves with smartphone compatibility.',
+        price: 24.95,
+        category: 'clothing',
+        keywords: 'gloves touchscreen lightweight'
+      },
+      {
+        id: 75,
+        title: 'Neck Gaiter',
+        desc: 'Multi-functional sun/weather protection.',
+        price: 19.99,
+        category: 'clothing',
+        keywords: 'gaiter neck buff sun'
+      },
+      {
+        id: 76,
+        title: 'Hiking Belt',
+        desc: 'Adjustable webbing belt with D-ring.',
+        price: 22.99,
+        category: 'clothing',
+        keywords: 'belt hiking adjustable'
+      },
+      {
+        id: 77,
+        title: 'Windproof Jacket',
+        desc: 'Ultralight windbreaker packs into pocket.',
+        price: 59.95,
+        category: 'clothing',
+        keywords: 'jacket windproof ultralight'
+      },
+      {
+        id: 78,
+        title: 'Hiking Socks (3-Pack)',
+        desc: 'Merino wool blend for moisture management.',
+        price: 29.99,
+        category: 'clothing',
+        keywords: 'socks wool hiking moisture-wicking'
+      },
+      {
+        id: 79,
+        title: 'Rain Pants',
+        desc: 'Waterproof overtrousers for wet weather.',
+        price: 69.95,
+        category: 'clothing',
+        keywords: 'pants rain waterproof overtrousers'
+      },
+      {
+        id: 80,
+        title: 'Sun Gloves',
+        desc: 'UPF 50+ fingerless gloves for sun protection.',
+        price: 19.95,
+        category: 'clothing',
+        keywords: 'gloves sun protection upf'
+      },
+
+      // NAVIGATION (5 items)
+      {
+        id: 81,
+        title: 'GPS Navigator',
+        desc: 'Handheld GPS with topographic maps.',
+        price: 299.99,
+        category: 'navigation',
+        keywords: 'gps navigation maps handheld'
+      },
+      {
+        id: 82,
+        title: 'Baseplate Compass',
+        desc: 'Professional compass with sighting mirror.',
+        price: 49.95,
+        category: 'navigation',
+        keywords: 'compass navigation orienteering'
+      },
+      {
+        id: 83,
+        title: 'Trail Map Case',
+        desc: 'Waterproof case to protect maps.',
+        price: 14.95,
+        category: 'navigation',
+        keywords: 'map case waterproof trail'
+      },
+      {
+        id: 84,
+        title: 'Altimeter Watch',
+        desc: 'Digital watch with altimeter and barometer.',
+        price: 149.99,
+        category: 'navigation',
+        keywords: 'watch altimeter barometer digital'
+      },
+      {
+        id: 85,
+        title: 'Topographic Map Set',
+        desc: 'Waterproof maps for popular hiking regions.',
+        price: 14.95,
+        category: 'navigation',
+        keywords: 'maps topographic waterproof hiking'
+      },
+
+      // SAFETY (5 items)
+      {
+        id: 86,
+        title: 'Bear Spray',
+        desc: 'EPA-approved 8oz bear deterrent with holster.',
+        price: 49.95,
+        category: 'safety',
+        keywords: 'bear spray safety wildlife'
+      },
+      {
+        id: 87,
+        title: 'First Aid Kit',
+        desc: '150-piece medical kit for outdoor emergencies.',
+        price: 39.95,
+        category: 'safety',
+        keywords: 'first aid medical emergency kit'
+      },
+      {
+        id: 88,
+        title: 'Emergency Whistle',
+        desc: 'Loud survival whistle with lanyard.',
+        price: 6.99,
+        category: 'safety',
+        keywords: 'whistle emergency survival'
+      },
+      {
+        id: 89,
+        title: 'Personal Locator Beacon',
+        desc: 'GPS-enabled PLB for wilderness rescue.',
+        price: 349.99,
+        category: 'safety',
+        keywords: 'beacon emergency rescue plb'
+      },
+      {
+        id: 90,
+        title: 'Fire Starter Kit',
+        desc: 'Waterproof matches and ferro rod.',
+        price: 19.99,
+        category: 'safety',
+        keywords: 'fire starter survival matches'
+      },
+
+      // ACCESSORIES (10 items)
+      {
+        id: 91,
+        title: 'Carbon Trekking Poles',
+        desc: 'Lightweight adjustable poles with cork handles.',
+        price: 129.00,
+        category: 'accessories',
+        keywords: 'trekking poles hiking carbon fiber'
+      },
+      {
+        id: 92,
+        title: 'Headlamp 300 Lumens',
+        desc: 'Waterproof headlamp with red night vision.',
+        price: 49.95,
+        category: 'accessories',
+        keywords: 'headlamp flashlight camping night'
+      },
+      {
+        id: 93,
+        title: 'Camping Chair',
+        desc: 'Compact folding chair with cup holder.',
+        price: 39.95,
+        category: 'accessories',
+        keywords: 'chair camping foldable seating'
+      },
+      {
+        id: 94,
+        title: 'Dry Bag 20L',
+        desc: 'Waterproof bag for gear protection.',
+        price: 24.99,
+        category: 'accessories',
+        keywords: 'dry bag waterproof gear'
+      },
+      {
+        id: 95,
+        title: 'Multi-Tool',
+        desc: '15-function tool with knife and pliers.',
+        price: 44.99,
+        category: 'accessories',
+        keywords: 'multi-tool knife survival gear'
+      },
+      {
+        id: 96,
+        title: 'Trekking Umbrella',
+        desc: 'UV-protective hiking umbrella.',
+        price: 34.95,
+        category: 'accessories',
+        keywords: 'umbrella sun rain protection'
+      },
+      {
+        id: 97,
+        title: 'Camping Towel',
+        desc: 'Quick-dry microfiber towel.',
+        price: 12.95,
+        category: 'accessories',
+        keywords: 'towel camping microfiber quick-dry'
+      },
+      {
+        id: 98,
+        title: 'Solar Charger',
+        desc: '10W solar panel with USB ports.',
+        price: 59.99,
+        category: 'accessories',
+        keywords: 'solar charger power usb'
+      },
+      {
+        id: 99,
+        title: 'Bear Canister',
+        desc: 'Bear-proof food storage container.',
+        price: 79.95,
+        category: 'accessories',
+        keywords: 'bear canister food storage'
+      },
+      {
+        id: 100,
+        title: 'Camping Pillowcase',
+        desc: 'Soft fleece cover for camping pillows.',
+        price: 14.95,
+        category: 'accessories',
+        keywords: 'pillowcase camping sleep'
+      }
+    ];
+
+    // Functions
+    function updateNav() {
+      if (loggedIn) {
+        navShop.style.display = 'inline';
+        navCart.style.display = 'inline';
+        searchToggle.style.display = 'inline-block';
+        logoutBtn.style.display = 'inline-block';
+      } else {
+        navShop.style.display = 'none';
+        navCart.style.display = 'none';
+        searchToggle.style.display = 'none';
+        logoutBtn.style.display = 'none';
+        searchContainer.style.display = 'none';
+      }
+    }
+
+    function renderLogin() {
+      main.innerHTML = `
+        <section class="login-form" id="loginForm" aria-label="Login form">
+          <h1>Welcome to PEAK</h1>
+          <form autocomplete="off" spellcheck="false">
+            <input type="text" id="username" placeholder="Username" required aria-label="Username" />
+            <input type="password" id="password" placeholder="Password" required aria-label="Password" />
+            <button type="submit">Get PEAK</button>
+            <div class="error-message" id="errorMsg"></div>
+          </form>
+        </section>
+
+        <section class="features" aria-label="Features list">
+          <div>Why PEAK?</div>
+          <div>Top Performance</div>
+          <div>Secure & Reliable</div>
+          <div>Affordable Pricing</div>
+          <div>Smart Updates</div>
+          <div>Trusted Globally</div>
+        </section>
+      `;
+
+      document.getElementById('loginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const user = document.getElementById('username').value.trim();
+        const pass = document.getElementById('password').value.trim();
+        const errorMsg = document.getElementById('errorMsg');
+
+        if(user === correctUsername && pass === correctPassword){
+          loggedIn = true;
+          localStorage.setItem('peakLoggedIn', 'true');
+          updateNav();
+          showHome();
+          errorMsg.textContent = '';
+          searchInput.value = '';
+          searchContainer.style.display = 'none';
+        } else {
+          errorMsg.textContent = 'Invalid username or password.';
+        }
+      });
+    }
+
+    function showHome() {
+      if (!loggedIn) {
+        main.innerHTML = `
+          <section class="home-hero">
+            <h1>Welcome to PEAK</h1>
+            <p>Your trusted partner for all your hiking and outdoor gear needs. Please log in to access our exclusive store.</p>
+          </section>
+        `;
+      } else {
+        main.innerHTML = `
+          <section class="business-hero">
+            <h1>Welcome Back to PEAK</h1>
+            <p>Explore our latest hiking gear collection, crafted for every adventurer.</p>
+            <button id="shopNowBtn">Shop Now</button>
+          </section>
+        `;
+
+        document.getElementById('shopNowBtn').addEventListener('click', () => {
+          showShop();
+        });
+      }
+    }
+
+    function showAbout() {
+      if (!loggedIn) {
+        main.innerHTML = `
+          <section class="about-section">
+            <h1>About PEAK</h1>
+            <p>PEAK is dedicated to providing top-quality hiking gear to outdoor enthusiasts around the world. Join us by logging in to explore our product range.</p>
+          </section>
+        `;
+      } else {
+        main.innerHTML = `
+          <section class="about-section">
+            <h1>About PEAK</h1>
+            <p>At PEAK, we focus on innovation, durability, and customer satisfaction. Our gear is tested in the wild to ensure the highest standards.</p>
+            <p>From backpacks to boots, tents to trekking poles, we have everything you need for your next adventure.</p>
+          </section>
+        `;
+      }
+    }
+
+    function renderProducts(products) {
+      if (products.length === 0) {
+        main.innerHTML = `<div class="message-box">No products found matching your search.</div>`;
+        return;
+      }
+
+      // Get all unique categories
+      const categories = ['all', ...new Set(productsData.map(p => p.category))];
+
+      main.innerHTML = `
+        <div class="category-filter">
+          ${categories.map(cat => `
+            <button class="category-btn ${currentCategory === cat ? 'active' : ''}" data-category="${cat}">
+              ${cat.charAt(0).toUpperCase() + cat.slice(1)}
+            </button>
+          `).join('')}
+        </div>
+        <section class="products">
+          ${products
+            .filter(p => currentCategory === 'all' || p.category === currentCategory)
+            .map(product => `
+              <div class="product-card" data-id="${product.id}">
+                <h3>${product.title}</h3>
+                <p>${product.desc}</p>
+                <div class="price">$${product.price.toFixed(2)}</div>
+                <button class="add-to-cart">Add to Cart</button>
+              </div>
+            `).join('')}
+        </section>
+      `;
+
+      // Add event listeners to category buttons
+      document.querySelectorAll('.category-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          currentCategory = e.target.dataset.category;
+          renderProducts(products);
+        });
+      });
+
+      // Add event listeners to all Add to Cart buttons
+      document.querySelectorAll('.add-to-cart').forEach(button => {
+        button.addEventListener('click', (e) => {
+          const productId = parseInt(e.target.closest('.product-card').getAttribute('data-id'));
+          addToCart(productId);
+        });
+      });
+    }
+
+    function showShop() {
+      currentCategory = 'all';
+      renderProducts(productsData);
+      searchContainer.style.display = 'none';
+      searchInput.value = '';
+    }
+
+    function showCart() {
+      if (!loggedIn) {
+        alert('Please log in to access the Cart.');
+        showHome();
+        return;
+      }
+
+      if (cart.length === 0) {
+        main.innerHTML = `
+          <div class="message-box">
+            Your cart is empty. <a href="#" id="continueShoppingLink" style="color: #ffe600;">Continue shopping</a>.
+          </div>
+        `;
+        
+        document.getElementById('continueShoppingLink').addEventListener('click', (e) => {
+          e.preventDefault();
+          showShop();
+        });
+        return;
+      }
+
+      // Calculate total
+      const total = cart.reduce((sum, item) => {
+        const product = productsData.find(p => p.id === item.id);
+        return sum + (product.price * item.quantity);
+      }, 0);
+
+      main.innerHTML = `
+        <div class="cart-container">
+          <h2 style="color: #ffe600; margin-bottom: 20px; text-align: center;">Your Shopping Cart</h2>
+          <div class="cart-items">
+            ${cart.map(item => {
+              const product = productsData.find(p => p.id === item.id);
+              return `
+                <div class="cart-item" data-id="${item.id}">
+                  <div class="cart-item-info">
+                    <div class="cart-item-title">${product.title}</div>
+                    <div class="cart-item-price">$${product.price.toFixed(2)} each</div>
+                  </div>
+                  <div class="cart-item-quantity">
+                    <button class="quantity-btn decrease">-</button>
+                    <span>${item.quantity}</span>
+                    <button class="quantity-btn increase">+</button>
+                    <button class="remove-item">Remove</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+          <div class="cart-total">
+            Total: $${total.toFixed(2)}
+          </div>
+          <div class="cart-actions">
+            <button class="cart-btn continue-shopping">Continue Shopping</button>
+            <button class="cart-btn checkout-btn">Proceed to Checkout</button>
+          </div>
+        </div>
+      `;
+
+      // Add event listeners for cart actions
+      document.querySelectorAll('.decrease').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const productId = parseInt(e.target.closest('.cart-item').getAttribute('data-id'));
+          updateCartItemQuantity(productId, -1);
+        });
+      });
+
+      document.querySelectorAll('.increase').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const productId = parseInt(e.target.closest('.cart-item').getAttribute('data-id'));
+          updateCartItemQuantity(productId, 1);
+        });
+      });
+
+      document.querySelectorAll('.remove-item').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const productId = parseInt(e.target.closest('.cart-item').getAttribute('data-id'));
+          removeFromCart(productId);
+        });
+      });
+
+      document.querySelector('.continue-shopping').addEventListener('click', (e) => {
+        e.preventDefault();
+        showShop();
+      });
+
+      document.querySelector('.checkout-btn').addEventListener('click', (e) => {
+        e.preventDefault();
+        alert('Thank you for your order! Your items will be shipped soon.');
+        cart = [];
+        showShop();
+      });
+    }
+
+    function addToCart(productId) {
+      const existingItem = cart.find(item => item.id === productId);
+      
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        cart.push({ id: productId, quantity: 1 });
+      }
+      
+      // Show a small notification
+      const notification = document.createElement('div');
+      notification.textContent = 'Item added to cart!';
+      notification.style.position = 'fixed';
+      notification.style.bottom = '20px';
+      notification.style.right = '20px';
+      notification.style.backgroundColor = '#ffe600';
+      notification.style.color = '#000';
+      notification.style.padding = '10px 20px';
+      notification.style.borderRadius = '5px';
+      notification.style.boxShadow = '0 2px 10px rgba(0,0,0,0.2)';
+      notification.style.zIndex = '1000';
+      notification.style.animation = 'fadeIn 0.3s ease';
+      
+      document.body.appendChild(notification);
+      
+      setTimeout(() => {
+        notification.style.animation = 'fadeIn 0.3s ease reverse';
+        setTimeout(() => {
+          document.body.removeChild(notification);
+        }, 300);
+      }, 2000);
+    }
+
+    function updateCartItemQuantity(productId, change) {
+      const item = cart.find(item => item.id === productId);
+      
+      if (item) {
+        item.quantity += change;
+        
+        if (item.quantity <= 0) {
+          removeFromCart(productId);
+        } else {
+          showCart(); // Refresh cart view
+        }
+      }
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(item => item.id !== productId);
+      showCart(); // Refresh cart view
+    }
+
+    // Event Listeners
+    navHome.addEventListener('click', (e) => {
+      e.preventDefault();
+      showHome();
+    });
+    
+    navShop.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (!loggedIn) {
+        alert('Please log in to access the Shop.');
+        showHome();
+        return;
+      }
+      showShop();
+    });
+    
+    navCart.addEventListener('click', (e) => {
+      e.preventDefault();
+      showCart();
+    });
+    
+    navAbout.addEventListener('click', (e) => {
+      e.preventDefault();
+      showAbout();
+    });
+
+    logo.addEventListener('click', (e) => {
+      e.preventDefault();
+      showHome();
+    });
+
+    searchToggle.addEventListener('click', () => {
+      if (searchContainer.style.display === 'inline-block') {
+        searchContainer.style.display = 'none';
+        searchInput.value = '';
+        if(loggedIn) showShop();
+      } else {
+        searchContainer.style.display = 'inline-block';
+        searchInput.focus();
+      }
+    });
+
+    searchInput.addEventListener('input', () => {
+      const query = searchInput.value.trim().toLowerCase();
+      if (!query) {
+        showShop();
+        return;
+      }
+      const filtered = productsData.filter(p => 
+        p.title.toLowerCase().includes(query) || 
+        p.desc.toLowerCase().includes(query) ||
+        p.keywords.toLowerCase().includes(query) ||
+        p.category.toLowerCase().includes(query)
+      );
+      renderProducts(filtered);
+    });
+
+    logoutBtn.addEventListener('click', () => {
+      loggedIn = false;
+      localStorage.removeItem('peakLoggedIn');
+      cart = [];
+      updateNav();
+      renderLogin();
+    });
+
+    // Initialize the app
+    if (!loggedIn) {
+      renderLogin();
+    }
+  </script>
+</body>
+</html>
